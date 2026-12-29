@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3000/api
+
+### Get all zones
+# @name getZones
+GET {{baseUrl}}/zones
+Accept: application/json
+
+### Search reports for "leak" (the API's search parameter is q)
+GET {{baseUrl}}/reports?q=leak
+Accept: application/json
+
+### Create a valid anonymous community report
+POST {{baseUrl}}/reports
+Content-Type: application/json
+
+{
+  "zone_id": {{getZones.response.body.$.zones[0].id}},
+  "landmark": "near the community covered court",
+  "issue_type": "Pipe Leak",
+  "description": "A pipe is leaking near the public covered court."
+}
+
+### Submit an invalid report with required fields missing (expect HTTP 400)
+POST {{baseUrl}}/reports
+Content-Type: application/json
+
+{}
+
+> {% 
+  client.test("Missing report fields return HTTP 400", function () {
+    client.assert(response.status === 400, "Expected HTTP 400 validation error");
+  });
+%}
+
+### Update a zone's water status (advisory route)
+PATCH {{baseUrl}}/zones/{{getZones.response.body.$.zones[0].id}}/advisory
+Content-Type: application/json
+
+{
+  "status": "Low Pressure",
+  "schedule_note": "Synthetic test update: expect reduced pressure this afternoon."
+}

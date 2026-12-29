@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+  background: #f5f9f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+::selection {
+  color: #123b42;
+  background: #b6e5e1;
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400;
+    @apply transition-colors focus:border-water-600 focus:outline-none focus:ring-2 focus:ring-water-200;
+  }
+
+  .report-field {
+    @apply border-slate-300 bg-white shadow-sm transition-[border-color,background-color,box-shadow] duration-200;
+    @apply hover:border-water-500 hover:bg-[#fbfdfd] focus:border-water-600 focus:bg-white focus:ring-2 focus:ring-water-200;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-water-700 px-5 py-3 text-sm font-extrabold text-white;
+    @apply transition-colors hover:bg-water-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-700;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-10 items-center justify-center rounded-xl bg-water-100 px-4 py-2.5 text-sm font-bold text-water-900;
+    @apply transition-colors hover:bg-water-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-700;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-outline {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-water-200 bg-white px-5 py-3 text-sm font-extrabold text-water-800;
+    @apply transition-colors hover:bg-water-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-700;
+  }
+
+  .notice-error {
+    @apply rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm leading-6 text-rose-800;
+  }
+}
