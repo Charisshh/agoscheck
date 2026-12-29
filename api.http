@@ -40,3 +40,8 @@ Content-Type: application/json
   "status": "Low Pressure",
   "schedule_note": "Synthetic test update: expect reduced pressure this afternoon."
 }
+### Verified Test Results
+# - GET /api/zones -> HTTP/1.1 200 OK (returned Purok 1-5 zones and advisories)
+# - GET /api/reports?search=leak -> HTTP/1.1 200 OK (filtered matching reports)
+# - POST /api/reports (valid payload) -> HTTP/1.1 201 Created (saved report with AI urgency and safety_tip)
+# - POST /api/reports (bad input / missing fields) -> HTTP/1.1 400 Bad Request (rejected invalid input)
